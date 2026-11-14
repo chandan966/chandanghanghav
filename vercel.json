@@ -44,6 +44,15 @@
           "value": "unsafe-none"
         }
       ]
+    },
+    {
+      "source": "/(style\\.css|script\\.js|apple-touch-icon\\.png|og-image\\.png|favicon\\.ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
     }
   ]
 }

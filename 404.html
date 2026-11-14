@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src  'self' 'nonce-cg2024portfolio' 'strict-dynamic' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google;
+        style-src   'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'unsafe-inline';
+        font-src    'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+        img-src     'self' data: https:;
+        connect-src 'self' https://pagead2.googlesyndication.com https://adservice.google.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://csi.gstatic.com;
+        frame-src   'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com;
+        object-src  'none';
+        base-uri    'self';
+        form-action 'self';
+        upgrade-insecure-requests;
+    ">
+    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)">
+
+    <!-- SEO: 404 pages should be noindex, follow -->
+    <title>404 - Page Not Found | Chandan Ghanghav Portfolio</title>
+    <meta name="description" content="The page you requested could not be found on Chandan Ghanghav's portfolio website.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#3b82f6">
+
+    <!-- Stylesheets & Icons -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <style>
+        .error-section {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .error-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 48px 32px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08);
+        }
+        .error-code {
+            font-size: clamp(70px, 12vw, 110px);
+            font-weight: 800;
+            color: var(--blue, #3b82f6);
+            line-height: 1;
+            margin: 0 0 14px;
+            letter-spacing: -2px;
+        }
+        .error-card h1 {
+            font-size: 24px;
+            color: var(--dark, #1e293b);
+            margin: 0 0 12px;
+            font-weight: 700;
+        }
+        .error-card p {
+            font-size: 15px;
+            color: var(--gray, #64748b);
+            line-height: 1.65;
+            margin: 0 0 28px;
+        }
+        .error-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="Chandan Ghanghav Home">CG<span>.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="index.html#websites">Websites</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="error-section" aria-labelledby="error-heading">
+            <div class="error-card">
+                <div class="error-code" aria-hidden="true">404</div>
+                <h1 id="error-heading">Page Not Found</h1>
+                <p>The page or resource you are looking for may have been moved, renamed, or is temporarily unavailable. You can return home or browse my featured web projects.</p>
+                <div class="error-actions">
+                    <a href="index.html" class="primary-btn">
+                        <i class="fas fa-home" aria-hidden="true"></i> Back to Home
+                    </a>
+                    <a href="index.html#websites" class="secondary-btn">
+                        <i class="fas fa-laptop-code" aria-hidden="true"></i> View Projects
+                    </a>
+                    <a href="contact.html" class="secondary-btn">
+                        <i class="fas fa-envelope" aria-hidden="true"></i> Contact Me
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="case-study-careerzoon.html">CareerZoon</a>
+            <a href="case-study-photopro.html">PhotoPro</a>
+            <a href="case-study-globaltalk.html">GlobalTalk</a>
+            <a href="case-study-studytrack.html">StudyTrack</a>
+            <a href="contact.html">Contact</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+        </nav>
+        <p>© <span id="year"></span> Chandan Ghanghav. All Rights Reserved.</p>
+        <p>
+            <a href="https://www.instagram.com/trigger_toofan"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="webdevchandna Instagram (opens in new tab)">
+                webdevchandna
+            </a>
+        </p>
+    </footer>
+
+    <script src="script.js" nonce="cg2024portfolio"></script>
+</body>
+</html>

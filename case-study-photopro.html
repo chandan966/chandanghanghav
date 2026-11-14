@@ -127,21 +127,28 @@
                 </div>
 
                 <div class="content-card">
-                    <h2>3. Engineering &amp; Interface Approach</h2>
-                    <h3>Browser-First Creative Workflow</h3>
+                    <h2>3. Engineering &amp; Architecture Approach</h2>
+                    <h3>Browser-First Creative &amp; Document Workflow</h3>
                     <p>
-                        By building around native browser capabilities and web UI patterns, PhotoPro removes installation barriers—anyone with a link can test edits in seconds. Keeping the workflow focused on core creative utilities also helps maintain responsive interaction.
+                        By building around native browser APIs (Canvas 2D API, Web Workers, and WebAssembly) and modern JavaScript libraries (<code>pdf-lib</code>, <code>pdfjs-dist</code>, and <code>jspdf</code>), PhotoPro removes installation barriers—anyone with a link can edit photos, convert formats, or manage complex multi-page PDF documents in seconds without server dependencies.
+                    </p>
+                    <h3>Zero-Upload Client-Side Privacy Model</h3>
+                    <p>
+                        Unlike traditional image and PDF converters that upload user files to remote cloud servers, PhotoPro operates entirely inside the user's browser sandbox. Image compression, multi-level PDF downscaling, page reordering, digital signatures, and permanent redactions execute directly in memory. This architecture ensures complete confidentiality for personal documents, academic transcripts, and sensitive creative assets.
                     </p>
                     <h3>Clarity Over Feature Bloat</h3>
                     <p>
-                        Instead of crowding the screen with dozens of rarely used panels, PhotoPro emphasizes clean labeling, straightforward visual hierarchy, and reliable export behavior.
+                        Instead of crowding the screen with confusing, scattered submenus, PhotoPro implements a structured tool catalog with category pills, live instant search, and categorized mega-navigation (Organize, Optimize, Convert, Edit, Security, and Intelligence). Each workspace provides generous dropzones, real-time visual page previews, and clear single-click download actions.
                     </p>
                 </div>
 
                 <div class="content-card">
-                    <h2>4. Lessons Learned &amp; Next Steps</h2>
+                    <h2>4. Lessons Learned &amp; Performance Optimization</h2>
                     <p>
-                        Working on PhotoPro highlighted the importance of visual restraint in creative tools: every control added to the canvas competes for attention. Keeping controls consistent and responsive across screen sizes is essential for usability. Planned refinements focus on polishing keyboard accessibility and expanding preset creative tools cleanly.
+                        Developing PhotoPro highlighted the technical balance required when running memory-intensive document rendering on the web. Offloading thumbnail generation to dedicated worker streams, utilizing canvas downsampling for extreme compression, and disposing unused object URLs are critical to keeping browser tabs responsive even with large multi-page PDF files.
+                    </p>
+                    <p>
+                        Future engineering iterations focus on adding client-side optical character recognition (OCR) via WebAssembly and expanding batch canvas filter pipelines.
                     </p>
 
                     <div class="hero-actions hero-actions-left">
@@ -167,6 +174,7 @@
             <a href="case-study-globaltalk.html">GlobalTalk</a>
             <a href="case-study-studytrack.html">StudyTrack</a>
             <a href="contact.html">Contact</a>
+            <a href="disclaimer.html">Disclaimer</a>
             <a href="privacy-policy.html">Privacy Policy</a>
             <a href="terms.html">Terms &amp; Conditions</a>
         </nav>

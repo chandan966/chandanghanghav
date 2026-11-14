@@ -1,12 +1,21 @@
 # robots.txt — Chandan Ghanghav Portfolio
 # https://chandanghanghav.vercel.app/
 
+# Explicitly grant access to Google AdSense verification crawler
+User-agent: Mediapartners-Google
+Allow: /
+
+# Explicitly grant access to Google Search crawler
+User-agent: Googlebot
+Allow: /
+
+# Standard crawlers
 User-agent: *
 Allow: /
 
-# Block access to config/security files
+# Block access to internal config/security files
 Disallow: /vercel.json
 Disallow: /_headers
 
-# Point crawlers to the sitemap
+# XML Sitemap reference
 Sitemap: https://chandanghanghav.vercel.app/sitemap.xml
