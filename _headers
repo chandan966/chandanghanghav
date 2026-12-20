@@ -21,3 +21,6 @@
 
 /assets/certificates/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/resume/*
+  Cache-Control: public, max-age=86400, must-revalidate
