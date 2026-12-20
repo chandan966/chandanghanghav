@@ -121,11 +121,127 @@ function initContactHelpers() {
     }
 }
 
-/* ── 7. Init ──────────────────────────────────────────────────── */
+/* ── 7. Certificates filter, search & PDF preview modal ─────── */
+function initCertificatesUI() {
+    const filterBtns = document.querySelectorAll('.cert-filter-btn');
+    const searchInput = document.getElementById('cert-search-input');
+    const cards = Array.from(document.querySelectorAll('.cert-grid .cert-card'));
+    const countEl = document.getElementById('cert-result-count');
+    const emptyEl = document.getElementById('cert-empty-state');
+
+    let activeFilter = 'all';
+
+    function applyFilter() {
+        if (!cards.length) return;
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach(card => {
+            const cat = card.getAttribute('data-category') || '';
+            const text = (card.textContent || '').toLowerCase();
+            const matchCat = activeFilter === 'all' || cat === activeFilter;
+            const matchSearch = !query || text.includes(query);
+            const show = matchCat && matchSearch;
+            card.hidden = !show;
+            if (show) visible++;
+        });
+
+        if (countEl) {
+            countEl.textContent = `Showing ${visible} of ${cards.length} document${cards.length === 1 ? '' : 's'}`;
+        }
+        if (emptyEl) {
+            emptyEl.hidden = visible !== 0;
+        }
+    }
+
+    if (filterBtns.length) {
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeFilter = btn.getAttribute('data-filter') || 'all';
+                filterBtns.forEach(b => {
+                    const isActive = b === btn;
+                    b.classList.toggle('active', isActive);
+                    b.setAttribute('aria-pressed', String(isActive));
+                });
+                applyFilter();
+            });
+        });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+    }
+
+    // Modal preview
+    const modal = document.getElementById('cert-modal-overlay');
+    const modalFrame = document.getElementById('cert-modal-frame');
+    const modalTitle = document.getElementById('cert-modal-title');
+    const modalIssuer = document.getElementById('cert-modal-issuer');
+    const modalOpenLink = document.getElementById('cert-modal-open-link');
+    const modalCloseBtn = document.getElementById('cert-modal-close');
+    let lastTrigger = null;
+
+    function openModal(url, title, issuer, triggerEl) {
+        if (!modal || !modalFrame) return;
+        // Safety check: only allow relative assets/certificates/*.pdf URLs
+        if (!url || !/^assets\/certificates\/[a-z0-9\-]+\.pdf$/i.test(url)) return;
+
+        lastTrigger = triggerEl || null;
+        if (modalTitle) modalTitle.textContent = title || 'Certificate Preview';
+        if (modalIssuer) modalIssuer.textContent = issuer || '';
+        if (modalOpenLink) modalOpenLink.setAttribute('href', url);
+        modalFrame.setAttribute('src', url);
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+        if (modalCloseBtn) modalCloseBtn.focus();
+    }
+
+    function closeModal() {
+        if (!modal || modal.hidden) return;
+        modal.hidden = true;
+        if (modalFrame) modalFrame.removeAttribute('src');
+        document.body.classList.remove('modal-open');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+            lastTrigger.focus();
+        }
+    }
+
+    document.querySelectorAll('.cert-btn-preview').forEach(btn => {
+        btn.addEventListener('click', () => {
+            openModal(
+                btn.getAttribute('data-pdf'),
+                btn.getAttribute('data-title'),
+                btn.getAttribute('data-issuer'),
+                btn
+            );
+        });
+    });
+
+    if (modalCloseBtn) {
+        modalCloseBtn.addEventListener('click', closeModal);
+    }
+
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    if (countEl && cards.length) {
+        applyFilter();
+    }
+}
+
+/* ── 8. Init ──────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
     hardenExternalLinks();
     initScrollAnimations();
     initContactHelpers();
+    initCertificatesUI();
     consoleBranding();
 });
 
