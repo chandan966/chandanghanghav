@@ -46,7 +46,16 @@
       ]
     },
     {
-      "source": "/(style\\.css|script\\.js|apple-touch-icon\\.png|og-image\\.png|favicon\\.ico)",
+      "source": "/(style\\.css|script\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(apple-touch-icon\\.png|og-image\\.png|favicon\\.ico)",
       "headers": [
         {
           "key": "Cache-Control",
