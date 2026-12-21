@@ -1327,6 +1327,13 @@ body.modal-open {
     margin-top: 24px;
 }
 
+.resume-hero-actions .primary-btn,
+.page-hero .primary-btn,
+.hero-actions .primary-btn {
+    animation: none;
+    opacity: 1;
+}
+
 .resume-container {
     max-width: 960px;
 }
@@ -1480,6 +1487,12 @@ body.modal-open {
 .resume-dl-sm {
     flex: 0 0 auto;
     padding: 9px 18px;
+}
+
+.article-container a.cert-btn-preview,
+.article-container a.cert-btn-preview:hover {
+    color: #ffffff;
+    text-decoration: none;
 }
 
 .resume-pdf-frame {
