@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://www.googleadservices.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://adservice.google.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://csi.gstatic.com https://*.google.com; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com; object-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)">
+
+    <title>How to Build Real Client-Side PDF Compression in React | Chandan Ghanghav</title>
+    <meta name="description" content="A practical engineering guide on compressing PDF files inside the browser using pdf-lib, pdfjs-dist, jsPDF, and HTML5 Canvas — with Vite worker configuration and real code from PhotoPro.">
+    <meta name="author" content="Chandan Ghanghav">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="canonical" href="https://chandanghanghav.vercel.app/blog-pdf-compression-browser.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://chandanghanghav.vercel.app/blog-pdf-compression-browser.html">
+    <meta property="og:title" content="How to Build Real Client-Side PDF Compression in React">
+    <meta property="og:description" content="Combine lossless object-stream optimization and canvas downsampling to compress PDFs directly in the browser without server uploads.">
+    <meta property="og:image" content="https://chandanghanghav.vercel.app/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Build Real Client-Side PDF Compression in React">
+    <meta name="twitter:description" content="Real client-side PDF compression patterns using pdf-lib, pdfjs-dist, and jsPDF.">
+    <meta name="twitter:image" content="https://chandanghanghav.vercel.app/og-image.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "How to Build Real Client-Side PDF Compression in React (No Backend Uploads)",
+      "author": { "@type": "Person", "name": "Chandan Ghanghav" },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "mainEntityOfPage": "https://chandanghanghav.vercel.app/blog-pdf-compression-browser.html",
+      "publisher": { "@type": "Person", "name": "Chandan Ghanghav" }
+    }
+    </script>
+
+    <link rel="stylesheet" href="style.css?v=20261222">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <script async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6527373182140065"
+        crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="Chandan Ghanghav Home">CG<span>.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="index.html#websites">Websites</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="certificates.html">Certificates</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span aria-hidden="true">/</span>
+                <a href="blog.html">Blog</a>
+                <span aria-hidden="true">/</span>
+                <span>PDF Compression</span>
+            </div>
+            <h1>How to Build Real Client-Side PDF Compression in React</h1>
+            <p>Combining lossless object-stream optimization with canvas downsampling using <code>pdf-lib</code>, <code>pdfjs-dist</code>, and <code>jsPDF</code> — zero server uploads required.</p>
+            <div class="article-meta-bar">
+                <span><i class="fas fa-user" aria-hidden="true"></i> Chandan Ghanghav</span>
+                <span><i class="far fa-calendar" aria-hidden="true"></i> Dec 22, 2026</span>
+                <span><i class="far fa-clock" aria-hidden="true"></i> 7 min read</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <article class="article-container">
+
+                <div class="content-card">
+                    <h2>Why Most Browser "PDF Compressors" Barely Shrink Files</h2>
+                    <p>When I first built the PDF Studio inside <a href="case-study-photopro.html">PhotoPro</a>, the earliest prototype only loaded a file with <code>pdf-lib</code> and called <code>pdfDoc.save()</code>. On text-heavy PDFs that trimmed a little metadata, but on scanned resumes, certificates, and photo-heavy documents, the output size barely changed — sometimes it even grew slightly.</p>
+                    <p>The reason is simple: <strong><code>pdf-lib</code> does not re-encode embedded raster images inside existing PDFs.</strong> If a 4 MB PDF consists of three high-resolution phone photos pasted onto A4 pages, rewriting the object structure alone leaves those multi-megabyte JPEG or PNG streams untouched.</p>
+                    <div class="callout-box">
+                        <strong>Key takeaway:</strong> Real client-side PDF compression requires offering users a clear trade-off between <em>lossless structural cleanup</em> (keeps selectable text and crisp vectors) and <em>controlled raster downsampling</em> (dramatically reduces file size for image-heavy scans).
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Setting Up the Worker Correctly in Vite</h2>
+                    <p>To render PDF pages in the browser without freezing the React UI thread, <code>pdfjs-dist</code> relies on a Web Worker. In Vite projects, pointing <code>workerSrc</code> at an unbundled path often works locally and breaks in production builds. Importing the worker with Vite's <code>?url</code> suffix tells the bundler to emit the file under <code>dist/assets/</code> and pass back the exact resolved URL:</p>
+<pre class="code-block"><code>import { jsPDF } from "jspdf";
+import { PDFDocument } from "pdf-lib";
+import * as pdfjsLib from "pdfjs-dist";
+import pdfWorker from "pdfjs-dist/build/pdf.worker.min.js?url";
+
+if (typeof window !== "undefined") {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
+}</code></pre>
+                    <p>This setup also eliminates relying on a third-party CDN worker script, which keeps your app working cleanly under stricter Content Security Policy rules and offline-friendly environments.</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Designing Three Honest Compression Levels</h2>
+                    <p>In PhotoPro's <code>pdfEngine.js</code>, compression is split into three distinct presets so users know exactly what will happen to their document:</p>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Mode</th>
+                                <th>Engine Used</th>
+                                <th>Render Scale &amp; Quality</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Low (Lossless)</strong></td>
+                                <td><code>pdf-lib</code></td>
+                                <td>Object streams enabled, no rasterization</td>
+                                <td>Contracts, text reports, searchable PDFs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Recommended</strong></td>
+                                <td><code>pdfjs-dist</code> + Canvas + <code>jsPDF</code></td>
+                                <td>Scale <code>1.6</code>, JPEG quality <code>0.72</code></td>
+                                <td>Balanced sharing, resumes, web uploads</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Extreme</strong></td>
+                                <td><code>pdfjs-dist</code> + Canvas + <code>jsPDF</code></td>
+                                <td>Scale <code>1.25</code>, JPEG quality <code>0.48</code></td>
+                                <td>Scanned forms with strict portal KB limits</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="content-card">
+                    <h2>Implementing the Compression Pipeline</h2>
+                    <p>The first branch handles lossless optimization directly through <code>pdf-lib</code>, preserving every vector glyph, link annotation, and searchable text layer. It also computes the exact byte savings so the interface never claims a fake reduction percentage:</p>
+<pre class="code-block"><code>export const compressPDF = async (pdfFile, level = "recommended") => {
+  const originalSize = pdfFile.size;
+  const arrayBuffer = await pdfFile.arrayBuffer();
+
+  if (level === "low") {
+    const pdfDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
+    const compressedBytes = await pdfDoc.save({
+      useObjectStreams: true,
+      addDefaultPage: false,
+    });
+    const blob = new Blob([compressedBytes], { type: "application/pdf" });
+    const savedBytes = Math.max(0, originalSize - blob.size);
+    const percentSaved = originalSize > 0
+      ? Math.round((savedBytes / originalSize) * 100)
+      : 0;
+    return { blob, originalSize, compressedSize: blob.size, savedBytes, percentSaved };
+  }
+
+  // Recommended or Extreme: rasterize pages to canvas and re-encode JPEG streams
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  const quality = level === "extreme" ? 0.48 : 0.72;
+  const renderScale = level === "extreme" ? 1.25 : 1.6;
+  const doc = new jsPDF({ unit: "pt", format: "a4", compress: true });
+
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const viewport = page.getViewport({ scale: renderScale });
+    const canvas = document.createElement("canvas");
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+
+    const imgData = canvas.toDataURL("image/jpeg", quality);
+    if (i > 1) doc.addPage();
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    doc.addImage(imgData, "JPEG", 0, 0, pageWidth, pageHeight, undefined, "FAST");
+  }
+
+  const blob = doc.output("blob");
+  const savedBytes = Math.max(0, originalSize - blob.size);
+  const percentSaved = originalSize > 0
+    ? Math.round((savedBytes / originalSize) * 100)
+    : 0;
+  return { blob, originalSize, compressedSize: blob.size, savedBytes, percentSaved };
+};</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h2>Important Trade-Offs and Production Lessons</h2>
+                    <ul>
+                        <li><strong>Warn users about rasterization:</strong> Rendering pages through Canvas converts selectable text into crisp page images. Always keep the lossless mode clearly labeled for documents where copy/paste text matters.</li>
+                        <li><strong>Respect mixed orientations:</strong> If a PDF mixes portrait and landscape pages, match the output <code>jsPDF</code> page dimensions to each page's viewport aspect ratio instead of stretching everything onto fixed A4 portrait.</li>
+                        <li><strong>Protect browser memory:</strong> On long PDFs, reuse or reset canvas dimensions (<code>canvas.width = 0; canvas.height = 0;</code>) after each page so mobile browsers do not run out of memory mid-export.</li>
+                        <li><strong>Never upload silently:</strong> Processing in browser memory guarantees private certificates, bank documents, and college transcripts never leave the user's device.</li>
+                        <li><strong>Avoid false savings claims:</strong> On an already tiny 30 KB text PDF, JPEG re-encoding can actually make the file larger. Showing the exact before/after KB measurements lets users decide whether to keep the original or the compressed output.</li>
+                    </ul>
+                    <div class="hero-actions hero-actions-left">
+                        <a href="https://photopro-pi.vercel.app/" target="_blank" rel="noopener noreferrer" class="primary-btn">
+                            Try PhotoPro Live <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <a href="blog-webrtc-chat-globaltalk.html" class="secondary-btn">
+                            Next Guide: GlobalTalk WebRTC <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="resume.html">Resume</a>
+            <a href="case-study-careerzoon.html">CareerZoon</a>
+            <a href="case-study-photopro.html">PhotoPro</a>
+            <a href="case-study-globaltalk.html">GlobalTalk</a>
+            <a href="case-study-studytrack.html">StudyTrack</a>
+            <a href="contact.html">Contact</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+        </nav>
+        <p>© <span id="year"></span> Chandan Ghanghav. All Rights Reserved.</p>
+        <p>
+            <a href="https://www.instagram.com/trigger_toofan"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="webdevchandna Instagram (opens in new tab)">
+                webdevchandna
+            </a>
+        </p>
+    </footer>
+
+    <script src="script.js?v=20261222"></script>
+</body>
+</html>

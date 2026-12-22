@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://www.googleadservices.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://adservice.google.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://csi.gstatic.com https://*.google.com; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com; object-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)">
+
+    <title>Deploying React + Node.js + TLS MySQL Across Vercel, Render, and Aiven | Chandan Ghanghav</title>
+    <meta name="description" content="Practical full-stack deployment walkthrough based on CarRent: React + Vite frontend on Vercel, Node.js API on Render, TLS-protected Aiven MySQL database, health checks, and Razorpay webhook verification.">
+    <meta name="author" content="Chandan Ghanghav">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="canonical" href="https://chandanghanghav.vercel.app/blog-carrent-fullstack-architecture.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://chandanghanghav.vercel.app/blog-carrent-fullstack-architecture.html">
+    <meta property="og:title" content="Deploying React + Node.js + TLS MySQL Across Vercel, Render, and Aiven">
+    <meta property="og:description" content="Architecture decisions, health check endpoints, TLS CA certificates, and payment verification patterns from building CarRent.">
+    <meta property="og:image" content="https://chandanghanghav.vercel.app/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Deploying React + Node.js + TLS MySQL (CarRent Architecture)">
+    <meta name="twitter:description" content="Real full-stack deployment guide across Vercel, Render, and Aiven MySQL.">
+    <meta name="twitter:image" content="https://chandanghanghav.vercel.app/og-image.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Deploying React + Node.js + TLS MySQL Across Vercel, Render, and Aiven",
+      "author": { "@type": "Person", "name": "Chandan Ghanghav" },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "mainEntityOfPage": "https://chandanghanghav.vercel.app/blog-carrent-fullstack-architecture.html",
+      "publisher": { "@type": "Person", "name": "Chandan Ghanghav" }
+    }
+    </script>
+
+    <link rel="stylesheet" href="style.css?v=20261222">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <script async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6527373182140065"
+        crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="Chandan Ghanghav Home">CG<span>.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="index.html#websites">Websites</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="certificates.html">Certificates</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span aria-hidden="true">/</span>
+                <a href="blog.html">Blog</a>
+                <span aria-hidden="true">/</span>
+                <span>CarRent Architecture</span>
+            </div>
+            <h1>Deploying React + Node.js + TLS MySQL Across Vercel, Render, and Aiven</h1>
+            <p>A practical blueprint based on <strong>CarRent</strong> — separating static frontend delivery, stateful HTTP APIs, and encrypted cloud database connections cleanly.</p>
+            <div class="article-meta-bar">
+                <span><i class="fas fa-user" aria-hidden="true"></i> Chandan Ghanghav</span>
+                <span><i class="far fa-calendar" aria-hidden="true"></i> Dec 22, 2026</span>
+                <span><i class="far fa-clock" aria-hidden="true"></i> 6 min read</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <article class="article-container">
+
+                <div class="content-card">
+                    <h2>Why Split Frontend, Backend, and Database?</h2>
+                    <p>When building a full-stack marketplace like <strong>CarRent</strong> (where users browse cars for sale or rent, save favorites, submit booking requests, sign in with Google OAuth, and complete Razorpay payments), putting everything onto one tiny server introduces unnecessary downtime and CORS headaches.</p>
+                    <p>Splitting the architecture across three free-tier-friendly specialized platforms keeps each layer simple to monitor and redeploy independently:</p>
+
+                    <div class="arch-flow" aria-label="CarRent deployment architecture">
+                        <div class="arch-node">Browser<small>End User</small></div>
+                        <span class="arch-arrow">→</span>
+                        <div class="arch-node">Vercel<small>React + Vite Frontend</small></div>
+                        <span class="arch-arrow">→</span>
+                        <div class="arch-node">Render<small>Node.js HTTP API</small></div>
+                        <span class="arch-arrow">→</span>
+                        <div class="arch-node">Aiven MySQL<small>TLS-Secured Database</small></div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Always Build a Real <code>/api/health</code> Endpoint</h2>
+                    <p>One of the biggest time-savers during deployment is separating "the Node process started" from "the database actually accepted a TLS query." In CarRent, visiting the root Render API URL returns a JSON 404 (because there is no homepage on the API server), while <code>/api/health</code> verifies live MySQL connectivity and responds with:</p>
+<pre class="code-block"><code>{
+  "status": "ok",
+  "database": "connected"
+}</code></pre>
+                    <p>During debugging, that single endpoint immediately tells you whether an error is a frontend routing rewrite issue, a sleeping backend container, or an SSL/certificate mismatch between Render and Aiven.</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Connecting Safely to Managed MySQL Over TLS</h2>
+                    <p>Managed cloud databases like Aiven enforce encrypted TLS connections. Rather than disabling certificate validation with <code>rejectUnauthorized: false</code>, ship or configure the provider's CA certificate (<code>certs/aiven-ca.pem</code>) via environment configuration so traffic stays verified end-to-end:</p>
+<pre class="code-block"><code>// Node.js TLS connection pattern (keep credentials in environment variables)
+import fs from "node:fs";
+import mysql from "mysql2/promise";
+
+export const pool = mysql.createPool({
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT || 3306),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  ssl: {
+    ca: fs.readFileSync(process.env.DB_CA_PATH || "./certs/aiven-ca.pem"),
+    rejectUnauthorized: true,
+  },
+  waitForConnections: true,
+  connectionLimit: 10,
+});</code></pre>
+                    <div class="callout-box">
+                        <strong>Security rule:</strong> Never commit <code>.env.local</code>, database passwords, OAuth client secrets, or payment secret keys into Git. Keep a clean <code>.env.example</code> listing variable names only, and inject real values in your Render and Vercel dashboards.
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Verifying Razorpay Payments Server-Side (HMAC-SHA256)</h2>
+                    <p>Client-side payment callbacks can always be spoofed in browser DevTools. Before marking any rental booking as paid, verify the payment signature on the backend using your secret key and a constant-time comparison so forged requests fail safely:</p>
+<pre class="code-block"><code>import crypto from "node:crypto";
+
+export function verifyRazorpaySignature({ orderId, paymentId, signature, secret }) {
+  const payload = `${orderId}|${paymentId}`;
+  const expected = crypto
+    .createHmac("sha256", secret)
+    .update(payload)
+    .digest("hex");
+
+  const a = Buffer.from(expected, "utf8");
+  const b = Buffer.from(signature || "", "utf8");
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h2>Same-Origin <code>/api/*</code> Routing Saves Hours of Cookie Debugging</h2>
+                    <p>When your React frontend sits on Vercel and your Node API sits on Render, cross-site cookies and strict CORS rules quickly become fragile on mobile Safari and privacy-focused browsers. Proxying <code>/api/*</code> requests so the browser talks to the frontend domain avoids most third-party cookie restrictions while keeping authentication flows predictable.</p>
+                    <div class="hero-actions hero-actions-left">
+                        <a href="https://car-rent-seven-ruddy.vercel.app/" target="_blank" rel="noopener noreferrer" class="primary-btn">
+                            View CarRent Live <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://github.com/chandan966/CarRent" target="_blank" rel="noopener noreferrer" class="secondary-btn">
+                            Source on GitHub <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="resume.html">Resume</a>
+            <a href="case-study-careerzoon.html">CareerZoon</a>
+            <a href="case-study-photopro.html">PhotoPro</a>
+            <a href="case-study-globaltalk.html">GlobalTalk</a>
+            <a href="case-study-studytrack.html">StudyTrack</a>
+            <a href="contact.html">Contact</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+        </nav>
+        <p>© <span id="year"></span> Chandan Ghanghav. All Rights Reserved.</p>
+        <p>
+            <a href="https://www.instagram.com/trigger_toofan"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="webdevchandna Instagram (opens in new tab)">
+                webdevchandna
+            </a>
+        </p>
+    </footer>
+
+    <script src="script.js?v=20261222"></script>
+</body>
+</html>

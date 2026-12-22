@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://www.googleadservices.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://adservice.google.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://csi.gstatic.com https://*.google.com; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com; object-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)">
+
+    <title>Designing Real-Time Chat Rooms &amp; 1-to-1 WebRTC Video Without a Database | Chandan Ghanghav</title>
+    <meta name="description" content="Architecture guide from GlobalTalk explaining how to build 12 topic-based WebSocket chat rooms and 1-to-1 WebRTC random video calling with ephemeral privacy and rate limits.">
+    <meta name="author" content="Chandan Ghanghav">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="canonical" href="https://chandanghanghav.vercel.app/blog-webrtc-chat-globaltalk.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://chandanghanghav.vercel.app/blog-webrtc-chat-globaltalk.html">
+    <meta property="og:title" content="Designing 12 Real-Time Chat Rooms &amp; 1-to-1 WebRTC Video Without a Database">
+    <meta property="og:description" content="WebSocket rooms, WebRTC peer signaling, temporary nicknames, rate limiting, and session-only privacy patterns from GlobalTalk.">
+    <meta property="og:image" content="https://chandanghanghav.vercel.app/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Designing Real-Time Chat Rooms &amp; WebRTC Video Without a Database">
+    <meta name="twitter:description" content="Practical architecture lessons from building GlobalTalk with React, WebSockets, and WebRTC.">
+    <meta name="twitter:image" content="https://chandanghanghav.vercel.app/og-image.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Designing 12 Real-Time Chat Rooms and 1-to-1 WebRTC Video Without a Database",
+      "author": { "@type": "Person", "name": "Chandan Ghanghav" },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "mainEntityOfPage": "https://chandanghanghav.vercel.app/blog-webrtc-chat-globaltalk.html",
+      "publisher": { "@type": "Person", "name": "Chandan Ghanghav" }
+    }
+    </script>
+
+    <link rel="stylesheet" href="style.css?v=20261222">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <script async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6527373182140065"
+        crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="Chandan Ghanghav Home">CG<span>.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="index.html#websites">Websites</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="certificates.html">Certificates</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span aria-hidden="true">/</span>
+                <a href="blog.html">Blog</a>
+                <span aria-hidden="true">/</span>
+                <span>WebRTC &amp; WebSockets</span>
+            </div>
+            <h1>Designing 12 Real-Time Chat Rooms &amp; 1-to-1 WebRTC Video Without a Database</h1>
+            <p>Architecture notes from building <a href="case-study-globaltalk.html">GlobalTalk</a> with React, WebSocket rooms, edge signaling, and ephemeral privacy by default.</p>
+            <div class="article-meta-bar">
+                <span><i class="fas fa-user" aria-hidden="true"></i> Chandan Ghanghav</span>
+                <span><i class="far fa-calendar" aria-hidden="true"></i> Dec 22, 2026</span>
+                <span><i class="far fa-clock" aria-hidden="true"></i> 7 min read</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <article class="article-container">
+
+                <div class="content-card">
+                    <h2>Why Skip a Traditional Database for Ephemeral Chat?</h2>
+                    <p>Most beginner chat tutorials start by wiring up MongoDB or PostgreSQL to store every single message forever. For casual topic rooms and anonymous-by-default conversations, persisting every message actually creates more problems than it solves: storage cleanup jobs, unnecessary personal data retention, and account-management overhead.</p>
+                    <p>In <strong>GlobalTalk</strong>, the core product decision was to stay deliberately stateless on disk. Conversations happen live across 12 topic rooms (<em>Global Chat, India Chat, Music, Gaming, Movies, Technology, Sports, Friendship, Education, Memes, Language, and Travel</em>) with temporary generated nicknames — no email signup and no persistent message archive.</p>
+
+                    <div class="arch-flow" aria-label="GlobalTalk signaling and media flow">
+                        <div class="arch-node">Browser A<small>React + WebRTC</small></div>
+                        <span class="arch-arrow">⇄</span>
+                        <div class="arch-node">Signaling Worker<small>WebSocket Rooms + Offers</small></div>
+                        <span class="arch-arrow">⇄</span>
+                        <div class="arch-node">Browser B<small>React + WebRTC</small></div>
+                    </div>
+                    <p class="meta-note">Text messages and SDP/ICE signaling pass through WebSockets; once connected, WebRTC audio/video streams travel peer-to-peer between browsers.</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Structuring the Frontend Cleanly</h2>
+                    <p>Real-time interfaces become messy fast when WebSocket listeners, room definitions, and UI styling live in a single component. GlobalTalk separates responsibilities clearly:</p>
+                    <ul>
+                        <li><code>src/config/</code> centralizes WebSocket connection URLs and environment switching so local dev and production never mix endpoints.</li>
+                        <li><code>src/data/</code> defines the 12 chat rooms with stable room IDs, display names, and metadata.</li>
+                        <li><code>src/pages/RoomPage</code> handles text chat messaging, live participant counts, local hide lists, and report actions.</li>
+                        <li><code>src/pages/VideoChatPage</code> manages camera/microphone permissions, <em>Next</em> / <em>End</em> session controls, and peer connection teardown.</li>
+                        <li><code>src/utils/</code> generates temporary nicknames so newcomers can join safely in one click.</li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <h2>How 1-to-1 WebRTC Peer Signaling Works</h2>
+                    <p>WebRTC cannot magically discover another person's browser on its own — both peers need a lightweight signaling channel to swap three pieces of data: an <strong>SDP Offer</strong>, an <strong>SDP Answer</strong>, and <strong>ICE Candidates</strong> (network paths). Because a WebSocket connection already exists for chat, the signaling worker pairs two waiting users and forwards only those control messages:</p>
+<pre class="code-block"><code>// Minimal signaling message contract between peers
+// 1. Caller creates offer after matchmaking assigns a partner
+const offer = await peerConnection.createOffer();
+await peerConnection.setLocalDescription(offer);
+socket.send(JSON.stringify({ type: "webrtc-offer", sdp: offer }));
+
+// 2. Callee sets remote description and replies with an answer
+await peerConnection.setRemoteDescription(message.sdp);
+const answer = await peerConnection.createAnswer();
+await peerConnection.setLocalDescription(answer);
+socket.send(JSON.stringify({ type: "webrtc-answer", sdp: answer }));
+
+// 3. Both peers trickle ICE candidates as the browser discovers them
+peerConnection.onicecandidate = ({ candidate }) => {
+  if (candidate) {
+    socket.send(JSON.stringify({ type: "webrtc-ice", candidate }));
+  }
+};</code></pre>
+                    <p>The crucial cleanup detail happens whenever a user clicks <strong>Next</strong> or <strong>End</strong>: always close the existing <code>RTCPeerConnection</code>, clear remote video <code>srcObject</code>, and stop event handlers before matching a new partner. Leaving stale listeners attached causes ghost audio streams or failed renegotiations.</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Practical Safety Guardrails for Open Rooms</h2>
+                    <p>Anonymous real-time apps attract spam quickly unless you build basic protections from day one. Even without user accounts, four practical layers make a huge difference:</p>
+                    <ul>
+                        <li><strong>Message length &amp; rate limiting:</strong> Enforce strict character caps and per-connection/per-IP cooldown limits on the server side so nobody can flood a room with giant payloads.</li>
+                        <li><strong>Client-side hide &amp; report controls:</strong> Give users immediate session-only hide/block toggles so bad actors disappear from their view instantly without waiting on moderators.</li>
+                        <li><strong>Safe rendering:</strong> Always render incoming chat messages as plain text nodes (React's default escaping) — never inject user-supplied strings via <code>dangerouslySetInnerHTML</code>.</li>
+                        <li><strong>Reserved usernames &amp; admin separation:</strong> Block impersonation names like <em>Admin</em> or <em>Moderator</em> in nickname validation, and protect any moderation endpoints with hashed tokens instead of plaintext secrets.</li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <h2>Key Lessons From Shipping GlobalTalk</h2>
+                    <p>Building real-time apps teaches you quickly that the hardest bugs aren't the happy-path demos — they are disconnected tabs, denied camera permissions, mobile users switching apps mid-call, and duplicate reconnect sockets. Handling teardown paths gracefully and keeping state intentionally small makes both debugging and user privacy dramatically simpler.</p>
+                    <div class="hero-actions hero-actions-left">
+                        <a href="case-study-globaltalk.html" class="primary-btn">
+                            Read GlobalTalk Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="blog-vercel-csp-adsense-guide.html" class="secondary-btn">
+                            Next Guide: Vercel CSP &amp; AdSense <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="resume.html">Resume</a>
+            <a href="case-study-careerzoon.html">CareerZoon</a>
+            <a href="case-study-photopro.html">PhotoPro</a>
+            <a href="case-study-globaltalk.html">GlobalTalk</a>
+            <a href="case-study-studytrack.html">StudyTrack</a>
+            <a href="contact.html">Contact</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+        </nav>
+        <p>© <span id="year"></span> Chandan Ghanghav. All Rights Reserved.</p>
+        <p>
+            <a href="https://www.instagram.com/trigger_toofan"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="webdevchandna Instagram (opens in new tab)">
+                webdevchandna
+            </a>
+        </p>
+    </footer>
+
+    <script src="script.js?v=20261222"></script>
+</body>
+</html>

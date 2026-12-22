@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://www.googleadservices.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://adservice.google.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://csi.gstatic.com https://*.google.com; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com; object-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)">
+
+    <title>Fixing Content Security Policy (CSP) Headers for Google AdSense on Vercel | Chandan Ghanghav</title>
+    <meta name="description" content="Learn why strict-dynamic with a static nonce breaks Google AdSense scripts on static Vercel sites, how to fix vercel.json CSP headers, and how to debug blocked resources in Chrome DevTools.">
+    <meta name="author" content="Chandan Ghanghav">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="canonical" href="https://chandanghanghav.vercel.app/blog-vercel-csp-adsense-guide.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://chandanghanghav.vercel.app/blog-vercel-csp-adsense-guide.html">
+    <meta property="og:title" content="Fixing Content Security Policy (CSP) Headers for Google AdSense on Vercel">
+    <meta property="og:description" content="Avoid the strict-dynamic static nonce trap and configure AdSense-compatible CSP, HSTS, and caching headers cleanly on Vercel.">
+    <meta property="og:image" content="https://chandanghanghav.vercel.app/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fixing CSP Headers for Google AdSense on Vercel">
+    <meta name="twitter:description" content="Practical debugging guide for CSP, X-Frame-Options, and static caching headers on Vercel.">
+    <meta name="twitter:image" content="https://chandanghanghav.vercel.app/og-image.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Fixing Content Security Policy (CSP) Headers for Google AdSense on Vercel",
+      "author": { "@type": "Person", "name": "Chandan Ghanghav" },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "mainEntityOfPage": "https://chandanghanghav.vercel.app/blog-vercel-csp-adsense-guide.html",
+      "publisher": { "@type": "Person", "name": "Chandan Ghanghav" }
+    }
+    </script>
+
+    <link rel="stylesheet" href="style.css?v=20261222">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <script async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6527373182140065"
+        crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="Chandan Ghanghav Home">CG<span>.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="index.html#websites">Websites</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="certificates.html">Certificates</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span aria-hidden="true">/</span>
+                <a href="blog.html">Blog</a>
+                <span aria-hidden="true">/</span>
+                <span>CSP &amp; AdSense</span>
+            </div>
+            <h1>Fixing Content Security Policy (CSP) Headers for Google AdSense on Vercel</h1>
+            <p>Why a hardcoded nonce with <code>'strict-dynamic'</code> breaks third-party advertising scripts, and how to configure clean HTTP headers without sacrificing baseline site security.</p>
+            <div class="article-meta-bar">
+                <span><i class="fas fa-user" aria-hidden="true"></i> Chandan Ghanghav</span>
+                <span><i class="far fa-calendar" aria-hidden="true"></i> Dec 22, 2026</span>
+                <span><i class="far fa-clock" aria-hidden="true"></i> 6 min read</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <article class="article-container">
+
+                <div class="content-card">
+                    <h2>The Hidden Bug in Static Portfolio CSP Configs</h2>
+                    <p>When hardening a static HTML portfolio, it is tempting to copy a strict Content Security Policy example that includes both a nonce and <code>'strict-dynamic'</code>:</p>
+<pre class="code-block"><code>// Problematic on static HTML sites:
+script-src 'self' 'nonce-staticValue' 'strict-dynamic' https://pagead2.googlesyndication.com;</code></pre>
+                    <p>There are two subtle bugs with that line on a static host like Vercel:</p>
+                    <ol>
+                        <li><strong>Nonces must be freshly generated per request.</strong> Hardcoding the same string in every HTML file gives zero real nonce security while creating maintenance overhead across pages.</li>
+                        <li><strong><code>'strict-dynamic'</code> makes modern browsers ignore your URL allowlist.</strong> When <code>'strict-dynamic'</code> is present, domains like <code>https://pagead2.googlesyndication.com</code> and <code>https://fundingchoicesmessages.google.com</code> are skipped in favor of nonce propagation — which frequently blocks dynamically injected Google AdSense subresources such as ad-quality verification scripts.</li>
+                    </ol>
+                </div>
+
+                <div class="content-card">
+                    <h2>Three Other Header Mistakes That Trip Up Static Sites</h2>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Setting</th>
+                                <th>Common Mistake</th>
+                                <th>Why It Hurts &amp; Fix</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>X-Frame-Options</code></td>
+                                <td>Putting it inside an HTML <code>&lt;meta&gt;</code> tag, or setting <code>DENY</code> when embedding your own PDFs</td>
+                                <td>Browsers ignore <code>X-Frame-Options</code> in <code>&lt;meta&gt;</code> tags and log a console error. Set <code>X-Frame-Options: SAMEORIGIN</code> as an HTTP header in <code>vercel.json</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>Cache-Control</code></td>
+                                <td>Caching <code>style.css</code> and <code>script.js</code> for 7 days without version query strings</td>
+                                <td>Returning visitors see broken layouts after you ship new HTML classes. Use <code>public, max-age=0, must-revalidate</code> or append <code>?v=...</code> when deploying updates.</td>
+                            </tr>
+                            <tr>
+                                <td><code>robots.txt</code></td>
+                                <td>Forgetting <code>Mediapartners-Google</code></td>
+                                <td>Explicitly allow both <code>Googlebot</code> and <code>Mediapartners-Google</code> so search indexing and AdSense policy crawlers never hit ambiguity.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="content-card">
+                    <h2>A Clean AdSense-Friendly <code>vercel.json</code> Configuration</h2>
+                    <p>When deploying static HTML/CSS/JS on Vercel, centralizing headers in <code>vercel.json</code> guarantees every route gets the right response headers without duplicating meta-tag mistakes:</p>
+<pre class="code-block"><code>{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://www.googleadservices.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://adservice.google.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://csi.gstatic.com https://*.google.com; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com; frame-ancestors 'self'; object-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/(style\\.css|script\\.js)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}</code></pre>
+                    <div class="callout-box">
+                        <strong>Remember:</strong> Fixing technical headers only removes crawler and script blockers. AdSense approval still depends primarily on original, substantial content that helps real visitors solve problems — which is why pairing clean headers with in-depth guides and case studies matters so much.
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Quick 5-Minute Verification Checklist in Chrome DevTools</h2>
+                    <ul>
+                        <li>Open <strong>Network → Disable cache</strong>, reload your homepage, and check the response headers on the main HTML document to verify <code>Content-Security-Policy</code> is sent from the server.</li>
+                        <li>Check the <strong>Console</strong> tab for any messages starting with <em>"Refused to load the script..."</em> or <em>"X-Frame-Options may only be set via an HTTP header"</em>.</li>
+                        <li>Open <code>/robots.txt</code>, <code>/sitemap.xml</code>, and <code>/ads.txt</code> directly in your browser to confirm all three return <code>200 OK</code> with plain text/XML formatting.</li>
+                        <li>Test on a mobile viewport (375px–414px) to verify there is zero horizontal overflow and every navigation link is easy to tap.</li>
+                    </ul>
+                    <div class="hero-actions hero-actions-left">
+                        <a href="blog-carrent-fullstack-architecture.html" class="primary-btn">
+                            Next Guide: CarRent Full-Stack Architecture <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="blog.html" class="secondary-btn">
+                            All Guides <i class="fas fa-book-open" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="resume.html">Resume</a>
+            <a href="case-study-careerzoon.html">CareerZoon</a>
+            <a href="case-study-photopro.html">PhotoPro</a>
+            <a href="case-study-globaltalk.html">GlobalTalk</a>
+            <a href="case-study-studytrack.html">StudyTrack</a>
+            <a href="contact.html">Contact</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+        </nav>
+        <p>© <span id="year"></span> Chandan Ghanghav. All Rights Reserved.</p>
+        <p>
+            <a href="https://www.instagram.com/trigger_toofan"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="webdevchandna Instagram (opens in new tab)">
+                webdevchandna
+            </a>
+        </p>
+    </footer>
+
+    <script src="script.js?v=20261222"></script>
+</body>
+</html>

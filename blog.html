@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://www.googleadservices.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://adservice.google.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://csi.gstatic.com https://*.google.com; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com; object-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)">
+
+    <title>Developer Guides &amp; Technical Blog | Chandan Ghanghav</title>
+    <meta name="description" content="Practical web development tutorials and engineering notes written by Chandan Ghanghav covering client-side PDF compression, WebRTC video chat, Vercel CSP headers, and full-stack deployment.">
+    <meta name="author" content="Chandan Ghanghav">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="canonical" href="https://chandanghanghav.vercel.app/blog.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chandanghanghav.vercel.app/blog.html">
+    <meta property="og:title" content="Developer Guides &amp; Technical Blog | Chandan Ghanghav">
+    <meta property="og:description" content="Practical web development guides built from real projects: PhotoPro, GlobalTalk, CarRent, and Vercel static deployments.">
+    <meta property="og:image" content="https://chandanghanghav.vercel.app/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Developer Guides &amp; Technical Blog | Chandan Ghanghav">
+    <meta name="twitter:description" content="Practical tutorials covering React, PDF.js, WebRTC, Node.js, MySQL, and web security headers.">
+    <meta name="twitter:image" content="https://chandanghanghav.vercel.app/og-image.png">
+
+    <link rel="stylesheet" href="style.css?v=20261222">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <script async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6527373182140065"
+        crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo" aria-label="Chandan Ghanghav Home">CG<span>.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="index.html#websites">Websites</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="certificates.html">Certificates</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span aria-hidden="true">/</span>
+                <span>Blog</span>
+            </div>
+            <h1>Developer Guides &amp; Technical Notes</h1>
+            <p>Practical engineering articles written from real projects I built and deployed — covering browser-side PDF tools, real-time WebRTC apps, full-stack hosting, and web security headers.</p>
+        </section>
+
+        <section class="section" aria-labelledby="guides-list-title">
+            <h2 id="guides-list-title">Published Engineering Guides</h2>
+            <p class="section-subtitle">Step-by-step walkthroughs with real code patterns and deployment lessons</p>
+
+            <div class="blog-grid">
+
+                <article class="blog-card">
+                    <div class="blog-card-meta">
+                        <span class="blog-tag">PDF &amp; Browser APIs</span>
+                        <span><i class="far fa-clock" aria-hidden="true"></i> 7 min read</span>
+                    </div>
+                    <h3><a href="blog-pdf-compression-browser.html">How to Build Real Client-Side PDF Compression in React (No Backend Uploads)</a></h3>
+                    <p>Learn why naive PDF re-saving rarely shrinks large files, and how PhotoPro combines lossless object-stream optimization in <code>pdf-lib</code> with canvas downsampling using <code>pdfjs-dist</code> and <code>jsPDF</code> directly inside the user's browser.</p>
+                    <a href="blog-pdf-compression-browser.html" class="blog-read-link">Read Full Guide <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-meta">
+                        <span class="blog-tag">WebRTC &amp; Real-Time</span>
+                        <span><i class="far fa-clock" aria-hidden="true"></i> 7 min read</span>
+                    </div>
+                    <h3><a href="blog-webrtc-chat-globaltalk.html">Designing 12 Real-Time Chat Rooms &amp; 1-to-1 WebRTC Video Without a Database</a></h3>
+                    <p>A practical breakdown of how GlobalTalk handles temporary nicknames, WebSocket signaling, live participant counts, moderation controls, and ephemeral privacy without storing persistent chat history.</p>
+                    <a href="blog-webrtc-chat-globaltalk.html" class="blog-read-link">Read Full Guide <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-meta">
+                        <span class="blog-tag">Security &amp; SEO</span>
+                        <span><i class="far fa-clock" aria-hidden="true"></i> 6 min read</span>
+                    </div>
+                    <h3><a href="blog-vercel-csp-adsense-guide.html">Fixing Content Security Policy (CSP) Headers for Google AdSense on Vercel</a></h3>
+                    <p>Why combining <code>'strict-dynamic'</code> with a static nonce silently breaks third-party scripts, how to spot blocked resources in DevTools, and a clean production-ready <code>vercel.json</code> header configuration.</p>
+                    <a href="blog-vercel-csp-adsense-guide.html" class="blog-read-link">Read Full Guide <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-meta">
+                        <span class="blog-tag">Full-Stack Architecture</span>
+                        <span><i class="far fa-clock" aria-hidden="true"></i> 6 min read</span>
+                    </div>
+                    <h3><a href="blog-carrent-fullstack-architecture.html">Deploying React + Node.js + TLS MySQL Across Vercel, Render, and Aiven</a></h3>
+                    <p>How CarRent connects a React + Vite frontend on Vercel to a Node.js API on Render and a TLS-protected Aiven MySQL database — including health check endpoints, same-origin API routing, and common deployment pitfalls.</p>
+                    <a href="blog-carrent-fullstack-architecture.html" class="blog-read-link">Read Full Guide <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="section contact-section">
+            <h2>Explore the Live Projects</h2>
+            <p class="section-subtitle">Each article above is documented directly from working open-source projects on my portfolio.</p>
+            <div class="hero-actions">
+                <a href="index.html#websites" class="primary-btn">Browse Case Studies</a>
+                <a href="certificates.html" class="secondary-btn">View Certificates</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="resume.html">Resume</a>
+            <a href="case-study-careerzoon.html">CareerZoon</a>
+            <a href="case-study-photopro.html">PhotoPro</a>
+            <a href="case-study-globaltalk.html">GlobalTalk</a>
+            <a href="case-study-studytrack.html">StudyTrack</a>
+            <a href="contact.html">Contact</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+        </nav>
+        <p>© <span id="year"></span> Chandan Ghanghav. All Rights Reserved.</p>
+        <p>
+            <a href="https://www.instagram.com/trigger_toofan"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="webdevchandna Instagram (opens in new tab)">
+                webdevchandna
+            </a>
+        </p>
+    </footer>
+
+    <script src="script.js?v=20261222"></script>
+</body>
+</html>

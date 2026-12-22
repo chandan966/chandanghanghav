@@ -17,19 +17,7 @@
     <meta http-equiv="X-XSS-Protection" content="1; mode=block">
 
     <!-- Content Security Policy — allows only trusted origins + Google AdSense -->
-    <meta http-equiv="Content-Security-Policy" content="
-        default-src 'self';
-        script-src  'self' 'nonce-cg2024portfolio' 'strict-dynamic' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google;
-        style-src   'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'unsafe-inline';
-        font-src    'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
-        img-src     'self' data: https:;
-        connect-src 'self' https://pagead2.googlesyndication.com https://adservice.google.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://csi.gstatic.com;
-        frame-src   'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com;
-        object-src  'self';
-        base-uri    'self';
-        form-action 'self';
-        upgrade-insecure-requests;
-    ">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://www.googleadservices.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://adservice.google.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://csi.gstatic.com https://*.google.com; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com; object-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
 
     <!-- Force HTTPS for future visits (HSTS — works via meta as hint) -->
     <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains">
@@ -102,7 +90,7 @@
     ============================================================ -->
     <link
         rel="stylesheet"
-        href="style.css?v=20261221">
+        href="style.css?v=20261222">
 
     <!-- Font Awesome 6.5.2 with correct SRI hash -->
     <link
@@ -116,7 +104,7 @@
          SEO — JSON-LD Structured Data (Schema.org)
          Tells Google exactly who you are → enables rich results.
     ============================================================ -->
-    <script type="application/ld+json" nonce="cg2024portfolio">
+    <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -214,7 +202,7 @@
     <script async
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6527373182140065"
         crossorigin="anonymous"
-        nonce="cg2024portfolio"></script>
+       ></script>
 </head>
 <body>
 
@@ -225,6 +213,7 @@
                 <a href="index.html" class="active">Home</a>
                 <a href="about.html">About</a>
                 <a href="#websites">Websites</a>
+                <a href="blog.html">Blog</a>
                 <a href="certificates.html">Certificates</a>
                 <a href="resume.html">Resume</a>
                 <a href="#social">Social Media</a>
@@ -525,6 +514,60 @@
             </div>
         </section>
 
+        <!-- DEVELOPER GUIDES / BLOG -->
+        <section class="section" id="blog" aria-labelledby="blog-home-title">
+            <h2 id="blog-home-title">Developer Guides &amp; Technical Blog</h2>
+            <p class="section-subtitle">Practical tutorials and architecture notes written from my real web projects</p>
+
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-card-meta">
+                        <span class="blog-tag">PDF &amp; Browser APIs</span>
+                        <span><i class="far fa-clock" aria-hidden="true"></i> 7 min read</span>
+                    </div>
+                    <h3><a href="blog-pdf-compression-browser.html">How to Build Real Client-Side PDF Compression in React</a></h3>
+                    <p>Combine lossless object-stream optimization in <code>pdf-lib</code> with canvas downsampling using <code>pdfjs-dist</code> and <code>jsPDF</code> without uploading files to any server.</p>
+                    <a href="blog-pdf-compression-browser.html" class="blog-read-link">Read Guide <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-meta">
+                        <span class="blog-tag">WebRTC &amp; Real-Time</span>
+                        <span><i class="far fa-clock" aria-hidden="true"></i> 7 min read</span>
+                    </div>
+                    <h3><a href="blog-webrtc-chat-globaltalk.html">Designing 12 Real-Time Chat Rooms &amp; 1-to-1 WebRTC Video</a></h3>
+                    <p>How GlobalTalk handles WebSocket rooms, peer signaling, temporary nicknames, rate limiting, and ephemeral privacy without storing chat history.</p>
+                    <a href="blog-webrtc-chat-globaltalk.html" class="blog-read-link">Read Guide <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-meta">
+                        <span class="blog-tag">Security &amp; SEO</span>
+                        <span><i class="far fa-clock" aria-hidden="true"></i> 6 min read</span>
+                    </div>
+                    <h3><a href="blog-vercel-csp-adsense-guide.html">Fixing CSP Headers for Google AdSense on Vercel</a></h3>
+                    <p>Why <code>'strict-dynamic'</code> with a static nonce breaks third-party scripts, plus a clean production-ready <code>vercel.json</code> setup.</p>
+                    <a href="blog-vercel-csp-adsense-guide.html" class="blog-read-link">Read Guide <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-meta">
+                        <span class="blog-tag">Full-Stack</span>
+                        <span><i class="far fa-clock" aria-hidden="true"></i> 6 min read</span>
+                    </div>
+                    <h3><a href="blog-carrent-fullstack-architecture.html">Deploying React + Node.js + TLS MySQL on Vercel, Render &amp; Aiven</a></h3>
+                    <p>Architecture notes from CarRent covering TLS CA validation, <code>/api/health</code> endpoints, and HMAC-SHA256 Razorpay verification.</p>
+                    <a href="blog-carrent-fullstack-architecture.html" class="blog-read-link">Read Guide <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+            </div>
+
+            <div class="cert-view-all-wrap">
+                <a href="blog.html" class="secondary-btn">
+                    <i class="fas fa-book-open" aria-hidden="true"></i> Browse All Developer Guides
+                </a>
+            </div>
+        </section>
+
         <!-- ABOUT OVERVIEW -->
         <section class="section" aria-labelledby="about-overview-title">
             <h2 id="about-overview-title">About My Work</h2>
@@ -586,6 +629,7 @@
         <nav class="footer-links" aria-label="Footer navigation">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
             <a href="certificates.html">Certificates</a>
             <a href="resume.html">Resume</a>
             <a href="case-study-careerzoon.html">CareerZoon</a>
@@ -609,6 +653,6 @@
     </footer>
 
     <!-- Script loaded with nonce matching the CSP nonce above -->
-    <script src="script.js?v=20261220b" nonce="cg2024portfolio"></script>
+    <script src="script.js?v=20261222"></script>
 </body>
 </html>
